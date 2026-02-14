@@ -1,12 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sweet Question Site</title>
+<meta charset="UTF-8" />
+<title>Sweet Question</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffe6f2,#f4e8ff);
+}
+
+.container{
+  text-align:center;
+  background:rgba(255,255,255,0.75);
+  padding:40px 30px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.08);
+  width:90%;
+  max-width:420px;
+  position:relative;
+  overflow:hidden;
+}
+
+h1{
+  font-size:1.6rem;
+  color:#444;
+  margin-bottom:30px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  position:relative;
+  height:60px;
+}
+
+button{
+  border:none;
+  padding:14px 28px;
+  border-radius:999px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+  position:relative;
+}
+
+#yesBtn{
+  background:#7ee8a5;
+  color:#145c32;
+}
+
+#yesBtn:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+#noBtn{
+  background:#ff9aa2;
+  color:#7a1e26;
+}
+
+.message{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  transform:scale(0.8);
+  pointer-events:none;
+  transition:opacity 0.6s ease, transform 0.6s ease;
+  background:linear-gradient(135deg,#fff0f7,#f7ecff);
+  border-radius:24px;
+}
+
+.message.show{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+.message h2{
+  color:#ff5fa2;
+  font-size:1.7rem;
+  margin-bottom:10px;
+}
+
+.message p{
+  color:#555;
+  font-size:1rem;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  font-size:18px;
+  opacity:0;
+  animation:float 2.5s ease forwards;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(0.5);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-120px) scale(1.2);opacity:0;}
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to the Sweet Question Site!</h1>
-    <p>Ask your questions and get sweet answers!</p>
+
+<div class="container" id="card">
+
+  <h1>Do you love me? 💗</h1>
+
+  <div class="buttons" id="buttonsWrap">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="message" id="messageBox">
+    <h2>Yaaay ✨</h2>
+    <p>I knew it! I love u radiaa 💕</p>
+  </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const messageBox = document.getElementById("messageBox");
+const card = document.getElementById("card");
+
+function moveNoButton(){
+  const cardRect = card.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = cardRect.width - btnRect.width - 20;
+  const maxY = cardRect.height - btnRect.height - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transition = "left 0.25s ease, top 0.25s ease, transform 0.25s ease";
+  noBtn.style.transform = "scale(1.05)";
+  setTimeout(()=>noBtn.style.transform="scale(1)",200);
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+  messageBox.classList.add("show");
+  createHearts();
+});
+
+function createHearts(){
+  for(let i=0;i<12;i++){ 
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💗";
+    heart.style.left = Math.random()*card.offsetWidth + "px";
+    heart.style.bottom = "20px";
+    heart.style.animationDelay = (Math.random()*0.6)+"s";
+    card.appendChild(heart);
+
+    heart.addEventListener("animationend",()=>{
+      heart.remove();
+    });
+  }
+}
+</script>
+
 </body>
 </html>
